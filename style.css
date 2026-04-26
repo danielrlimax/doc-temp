@@ -1,0 +1,348 @@
+/* style.css */
+
+/* Variáveis de Cores e Estilos */
+:root {
+    --primary: #ff4757; /* Cor principal da calda/botões */
+    --primary-light: #ff6b81;
+    --bg-color: #fdfbfb;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --footer-bg: #3a1c15; /* Marrom escuro - "Chocolate" */
+    --footer-text: #f5f6fa;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --radius: 16px;
+    --transition: 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* ============================
+   Cabeçalho (Calda de Donuts)
+   ============================ */
+.header {
+    background-color: var(--primary);
+    position: relative;
+    z-index: 100;
+    padding-bottom: 2rem; /* Espaço para o design respirar antes da calda */
+}
+
+.header-content {
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.cart-btn {
+    background-color: var(--white);
+    color: var(--primary);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart-btn:hover {
+    background-color: #f1f2f6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* O Segredo da Calda de Donuts */
+.donut-glaze {
+    position: absolute;
+    bottom: -1px; /* Evita linha branca fina */
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: translateY(99%);
+    z-index: 90;
+    filter: drop-shadow(0 5px 5px rgba(255, 71, 87, 0.2)); /* Sombra na calda */
+}
+
+.donut-glaze svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 45px; /* Altura da calda escorrendo */
+}
+
+/* ============================
+   Hero Section (Banner)
+   ============================ */
+.hero {
+    background: transparent;
+    padding: 6rem 5% 4rem 5%; /* Padding superior maior por causa da calda */
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    opacity: 0.8;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #e84118;
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(232, 65, 24, 0.2);
+}
+
+/* ============================
+   Cardápio e Produtos
+   ============================ */
+.container {
+    padding: 0 5% 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+}
+
+.section-title p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .img-container img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.product-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.product-price {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.add-btn {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-btn:hover {
+    background-color: #e84118;
+    transform: rotate(90deg);
+}
+
+/* ============================
+   Rodapé (Footer) Profissional
+   ============================ */
+.footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: 4rem;
+    margin-top: 2rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h3 {
+    color: var(--primary-light); /* Rosa claro contrasta bem com o marrom */
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.footer-col h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 2px;
+}
+
+.footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #dcdde1;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    color: #dcdde1;
+    display: flex;
+    align-items: center;
+}
+
+.footer-col ul li a {
+    color: #dcdde1;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-light);
+    padding-left: 5px;
+}
+
+.social-links {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: var(--primary-light) !important;
+    font-weight: 600;
+}
+
+.social-links a:hover {
+    color: var(--white) !important;
+}
+
+.footer-bottom {
+    background-color: #2c140e; /* Tom ainda mais escuro para o copyright */
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    color: #b2bec3;
+}
